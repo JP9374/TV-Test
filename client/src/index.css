@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@800;900&display=swap');
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(60, 4.8%, 95.9%);
+  --secondary-foreground: hsl(24, 9.8%, 10%);
+  --accent: hsl(60, 4.8%, 95.9%);
+  --accent-foreground: hsl(24, 9.8%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(20, 14.3%, 4.1%);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  html {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+}
+
+@layer utilities {
+  /* Custom animations for attention-grabbing effects */
+  .animate-flash {
+    animation: flash 1.5s ease-in-out infinite;
+  }
+
+  .animate-pulse-bg {
+    animation: pulseBg 2s ease-in-out infinite alternate;
+  }
+
+  .animation-delay-75 {
+    animation-delay: 75ms;
+  }
+
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  /* Custom font sizes for maximum impact */
+  .text-ultra {
+    font-size: 8rem;
+    line-height: 1;
+  }
+
+  .text-mega {
+    font-size: 10rem;
+    line-height: 1;
+  }
+
+  .text-giga {
+    font-size: 12rem;
+    line-height: 1;
+  }
+
+  /* Attention text styling */
+  .attention-text {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+  }
+
+  /* Prevent text selection for cleaner look */
+  .no-select {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  /* Keyframe animations */
+  @keyframes flash {
+    0%, 100% { 
+      opacity: 1; 
+    }
+    50% { 
+      opacity: 0.3; 
+    }
+  }
+
+  @keyframes pulseBg {
+    0% { 
+      background-color: hsl(0, 73%, 55%); /* red-600 */
+    }
+    100% { 
+      background-color: hsl(0, 72%, 51%); /* red-700 */
+    }
+  }
+
+  /* Responsive text sizes */
+  @media (max-width: 640px) {
+    .text-ultra {
+      font-size: 4rem;
+    }
+    .text-mega {
+      font-size: 5rem;
+    }
+    .text-giga {
+      font-size: 6rem;
+    }
+  }
+
+  @media (min-width: 641px) and (max-width: 768px) {
+    .text-ultra {
+      font-size: 6rem;
+    }
+    .text-mega {
+      font-size: 7rem;
+    }
+    .text-giga {
+      font-size: 8rem;
+    }
+  }
+
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .text-ultra {
+      font-size: 8rem;
+    }
+    .text-mega {
+      font-size: 10rem;
+    }
+    .text-giga {
+      font-size: 12rem;
+    }
+  }
+
+  @media (min-width: 1025px) {
+    .text-ultra {
+      font-size: 8rem;
+    }
+    .text-mega {
+      font-size: 10rem;
+    }
+    .text-giga {
+      font-size: 12rem;
+    }
+  }
+}
